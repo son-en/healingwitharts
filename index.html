@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peace, Longevity, and Ease</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #e6f7ff, #b3e0ff, #d4f0c8);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Georgia', serif;
+      color: #2c3e3e;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Bamboo Stalks */
+    .bamboo {
+      position: absolute;
+      bottom: 0;
+      width: 8px;
+      background: #2e8b57;
+      border-radius: 3px;
+    }
+
+    .leaves {
+      position: absolute;
+      width: 40px;
+      height: 60px;
+      background: #3cb371;
+      border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+      transform-origin: bottom;
+      animation: sway 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    /* Pond */
+    .pond {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: rgba(144, 210, 180, 0.4);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1;
+    }
+
+    .ripple {
+      position: absolute;
+      bottom: 10%;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      opacity: 0;
+      animation: ripple 6s infinite;
+    }
+
+    @keyframes ripple {
+      0% { width: 20px; height: 20px; opacity: 0.8; }
+      100% { width: 200px; height: 200px; opacity: 0; }
+    }
+
+    /* Crane */
+    .crane {
+      position: absolute;
+      top: 30%;
+      left: -100px;
+      width: 60px;
+      height: 30px;
+      background: #ffffff;
+      border-radius: 50% 50% 40% 40%;
+      animation: fly 30s linear infinite;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .crane::before {
+      content: "";
+      position: absolute;
+      top: -5px; left: -15px;
+      width: 20px; height: 5px;
+      background: #ffffff;
+      transform: rotate(-30deg);
+      border-radius: 50%;
+    }
+
+    @keyframes fly {
+      0% { left: -100px; }
+      100% { left: 110%; }
+    }
+
+    /* Mist */
+    .mist {
+      position: absolute;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      animation: mist-move 20s infinite linear;
+    }
+
+    @keyframes mist-move {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100vw); }
+    }
+
+    /* Cherry Blossoms */
+    .blossom {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffcccc;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); opacity: 0.2; }
+    }
+
+    .title {
+      position: absolute;
+      top: 50px;
+      width: 100%;
+      text-align: center;
+      font-size: 2em;
+      color: #1a5d57;
+      opacity: 0.9;
+      z-index: 10;
+      text-shadow: 2px 2px 4px rgba(255,255,255,0.7);
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      color: #2c3e3e;
+      margin-top: 10px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">
+      Peace, Longevity, and Ease
+      <div class="subtitle">A quiet dawn in the bamboo grove</div>
+    </div>
+
+    <!-- Bamboo -->
+    <script>
+      for (let i = 0; i < 15; i++) {
+        const bamboo = document.createElement("div");
+        bamboo.classList.add("bamboo");
+        bamboo.style.left = Math.random() * 100 + "vw";
+        bamboo.style.height = (Math.random() * 200 + 150) + "px";
+
+        const leaves = document.createElement("div");
+        leaves.classList.add("leaves");
+        leaves.style.top = (Math.random() * 40 - 60) + "px";
+        leaves.style.left = "-15px";
+
+        bamboo.appendChild(leaves);
+        document.querySelector(".container").appendChild(bamboo);
+      }
+
+      // Add ripples
+      for (let i = 0; i < 5; i++) {
+        const ripple = document.createElement("div");
+        ripple.classList.add("ripple");
+        ripple.style.left = (Math.random() * 80 + 10) + "vw";
+        ripple.style.animationDelay = (Math.random() * 10) + "s";
+        document.querySelector(".container").appendChild(ripple);
+      }
+
+      // Add mist
+      for (let i = 0; i < 6; i++) {
+        const mist = document.createElement("div");
+        mist.classList.add("mist");
+        mist.style.top = (Math.random() * 100 + 10) + "px";
+        mist.style.width = (Math.random() * 300 + 200) + "px";
+        mist.style.animationDuration = (Math.random() * 30 + 15) + "s";
+        mist.style.animationDelay = (Math.random() * 10) + "s";
+        document.querySelector(".container").appendChild(mist);
+      }
+
+      // Add cherry blossoms
+      for (let i = 0; i < 20; i++) {
+        const blossom = document.createElement("div");
+        blossom.classList.add("blossom");
+        blossom.style.left = Math.random() * 100 + "vw";
+        blossom.style.animationDuration = (Math.random() * 10 + 10) + "s";
+        blossom.style.animationDelay = (Math.random() * 20) + "s";
+        document.querySelector(".container").appendChild(blossom);
+      }
+    </script>
+
+    <!-- Pond -->
+    <div class="pond"></div>
+  </div>
+</body>
+</html>
